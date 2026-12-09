@@ -3,7 +3,22 @@ from django.shortcuts import render, redirect
 from django.db.models import Sum
 from .models import MetaAhorro, Movimiento
 
+
 def dashboard(request):
+    metas = MetaAhorro.objects.all()
+    total_ahorrado = Movimiento.objects.aggregate(total=Sum('cantidad'))['total'] or 0
+    total_metas = metas.count()
+    metas_completadas = metas.filter(completada=True).count()
+
+    context = {
+        'metas': metas,
+        'total_ahorrado': total_ahorrado,
+        'total_metas': total_metas,
+        'metas_completadas': metas_completadas,
+    }
+
+    return render(request, 'ahorros/dashboard.html', context)
+
     metas = MetaAhorro.objects.all()
     total_ahorrado = Movimiento.objects.aggregate(total=Sum('cantidad'))['total'] or 0
     meta.faltante = max(meta.cantidad_objetivo - meta.total_ahorrado, 0)
@@ -70,6 +85,7 @@ def movimientos(request):
     return render(request, 'ahorros/movimientos.html', {'movimientos': movimientos})
 
 
+
 def crear_movimiento(request):
     metas = MetaAhorro.objects.filter(completada=False)
 
@@ -81,6 +97,41 @@ def crear_movimiento(request):
             meta_id=meta_id,
             cantidad=cantidad
         )
+
+        meta = MetaAhorro.objects.get(id=meta_id)
+
+        total_ahorrado = meta.movimientos.aggregate(
+            total=Sum('cantidad')
+        )['total'] or 0
+
+        if total_ahorrado >= meta.cantidad_objetivo:
+            meta.completada = True
+            meta.save()
+
+        return redirect('movimientos')
+
+    return render(request, 'ahorros/movimiento_form.html', {'metas': metas})
+
+    metas = MetaAhorro.objects.filter(completada=False)
+
+    if request.method == 'POST':
+        meta_id = request.POST.get('meta')
+        cantidad = request.POST.get('cantidad')
+
+    Movimiento.objects.create(
+        meta_id=meta_id,
+        cantidad=cantidad
+    )
+
+    meta = MetaAhorro.objects.get(id=meta_id)
+
+    total_ahorrado = meta.movimientos.aggregate(
+        total=Sum('cantidad')
+    )['total'] or 0
+
+    if total_ahorrado >= meta.cantidad_objetivo:
+        meta.completada = True
+        meta.save()
 
         return redirect('movimientos')
 
