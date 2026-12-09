@@ -1,0 +1,40 @@
+
+{% extends 'ahorros/base.html' %}
+
+{% block title %}Nuevo depósito | Ahorra{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm p-4">
+            <h3 class="mb-4">Registrar depósito</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Meta de ahorro</label>
+                    <select name="meta" class="form-select" required>
+                        <option value="">Selecciona una meta</option>
+                        {% for meta in metas %}
+                        <option value="{{ meta.id }}">{{ meta.nombre }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Cantidad depositada</label>
+                    <input type="number" name="cantidad" class="form-control" step="0.01" min="0.01" required>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Registrar depósito</button>
+                    <a href="{% url 'movimientos' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

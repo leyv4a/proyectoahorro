@@ -1,0 +1,60 @@
+
+{% extends 'ahorros/base.html' %}
+
+{% block title %}Inicio | Ahorra{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Resumen de ahorro</h2>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6 class="text-muted">Total ahorrado</h6>
+            <h3>${{ total_ahorrado|floatformat:2 }}</h3>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6 class="text-muted">Metas registradas</h6>
+            <h3>{{ total_metas }}</h3>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6 class="text-muted">Metas completadas</h6>
+            <h3>{{ metas_completadas }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Mis metas</h4>
+    <a href="{% url 'crear_meta' %}" class="btn btn-primary">Nueva meta</a>
+</div>
+
+<div class="row g-3">
+
+    {% for meta in metas %}
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card p-3 shadow-sm">
+            <h5>{{ meta.nombre }}</h5>
+            <p class="text-muted">{{ meta.descripcion }}</p>
+            <p class="mb-0">Objetivo: ${{ meta.cantidad_objetivo|floatformat:2 }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            Todavía no tienes metas de ahorro registradas.
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

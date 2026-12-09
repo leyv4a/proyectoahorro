@@ -1,0 +1,17 @@
+
+body {
+    background-color: #f5f6fa;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+main {
+    min-height: 85vh;
+}

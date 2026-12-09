@@ -1,3 +1,5 @@
 from django.contrib import admin
+from .models import MetaAhorro, Movimiento
 
-# Register your models here.
+admin.site.register(MetaAhorro)
+admin.site.register(Movimiento)

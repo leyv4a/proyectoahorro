@@ -1,0 +1,35 @@
+
+{% extends 'ahorros/base.html' %}
+
+{% block title %}Mis metas | Ahorra{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Mis metas de ahorro</h2>
+    <a href="{% url 'crear_meta' %}" class="btn btn-primary">Nueva meta</a>
+</div>
+
+<div class="row g-3">
+    {% for meta in metas %}
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card p-3 shadow-sm h-100">
+            <h5>{{ meta.nombre }}</h5>
+            <p class="text-muted">{{ meta.descripcion }}</p>
+            <p>Objetivo: ${{ meta.cantidad_objetivo|floatformat:2 }}</p>
+
+            {% if meta.completada %}
+                <span class="badge bg-success">Completada</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">En progreso</span>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">No tienes metas registradas.</div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
