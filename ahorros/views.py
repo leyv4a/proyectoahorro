@@ -6,6 +6,7 @@ from .models import MetaAhorro, Movimiento
 def dashboard(request):
     metas = MetaAhorro.objects.all()
     total_ahorrado = Movimiento.objects.aggregate(total=Sum('cantidad'))['total'] or 0
+    meta.faltante = max(meta.cantidad_objetivo - meta.total_ahorrado, 0)
     total_metas = metas.count()
     metas_completadas = metas.filter(completada=True).count()
 
@@ -20,6 +21,23 @@ def dashboard(request):
 
 
 def metas(request):
+    metas = MetaAhorro.objects.all()
+
+    for meta in metas:
+        meta.total_ahorrado = meta.movimientos.aggregate(
+            total=Sum('cantidad')
+        )['total'] or 0
+
+        meta.faltante = max(
+            meta.cantidad_objetivo - meta.total_ahorrado, 0
+        )
+
+        meta.porcentaje = min(
+            (meta.total_ahorrado / meta.cantidad_objetivo) * 100,
+            100
+        )
+
+    return render(request, 'ahorros/metas.html', {'metas': metas})
     metas = MetaAhorro.objects.all()
 
     for meta in metas:

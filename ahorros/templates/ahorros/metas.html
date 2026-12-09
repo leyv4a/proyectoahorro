@@ -16,12 +16,24 @@
         <div class="card p-3 shadow-sm h-100">
             <h5>{{ meta.nombre }}</h5>
             <p class="text-muted">{{ meta.descripcion }}</p>
-            <p>Objetivo: ${{ meta.cantidad_objetivo|floatformat:2 }}</p>
+
+            <p class="mb-1">Ahorrado: ${{ meta.total_ahorrado|floatformat:2 }}</p>
+            <p class="mb-1">Objetivo: ${{ meta.cantidad_objetivo|floatformat:2 }}</p>
+            <p class="mb-1">Faltante: ${{ meta.faltante|floatformat:2 }}</p>
+
+            <div class="progress mb-2" style="height: 10px;">
+                <div class="progress-bar" role="progressbar"
+                     style="width: {{ meta.porcentaje }}%;"
+                     aria-valuenow="{{ meta.porcentaje }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+            </div>
+
+            <small class="text-muted">{{ meta.porcentaje|floatformat:1 }}% completado</small>
 
             {% if meta.completada %}
-                <span class="badge bg-success">Completada</span>
-            {% else %}
-                <span class="badge bg-warning text-dark">En progreso</span>
+                <span class="badge bg-success mt-2">Completada</span>
             {% endif %}
         </div>
     </div>
