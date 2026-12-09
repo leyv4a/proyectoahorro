@@ -10,12 +10,12 @@
         <div class="card shadow-sm p-4">
             <h3 class="mb-4">Crear nueva meta</h3>
 
-            <form method="POST">
+            <form method="POST" id="metaForm">
                 {% csrf_token %}
 
                 <div class="mb-3">
                     <label class="form-label">Nombre de la meta</label>
-                    <input type="text" name="nombre" class="form-control" required>
+                    <input type="text" name="nombre" class="form-control" maxlength="100" required>
                 </div>
 
                 <div class="mb-3">
