@@ -10,6 +10,10 @@
         <div class="card shadow-sm p-4">
             <h3 class="mb-4">Registrar depósito</h3>
 
+            {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
             <form method="POST" id="movimientoForm">
                 {% csrf_token %}
 

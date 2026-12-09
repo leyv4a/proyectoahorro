@@ -10,6 +10,10 @@
         <div class="card shadow-sm p-4">
             <h3 class="mb-4">Crear nueva meta</h3>
 
+            {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
             <form method="POST" id="metaForm">
                 {% csrf_token %}
 
